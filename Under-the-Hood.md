@@ -31,5 +31,13 @@ The repeater functionality is implemented similarly. It is possible to repeat a 
 
 The HTTP request against the BadIntentAndroid REST interface is enriched with custom headers such that Burp is able to recognize it as a BadIntent request. The Burp plugin adds improved editing views, lists active apps and used interfaces. 
 
+# REST API
+REST API resources in order to interact with Binder:
 
-
+| HTTP Method        | Resource           | Description  |
+| ------------- |:-------------:| -----:|
+| GET           |/parcel/list|gets all ids from the parcel pool|
+| GET           |/parcel/<parcel_id>|    retrieves current parcel data|
+| POST          |/parcel/<parcel_id>| updates and writes parcel data to Binder|
+| GET           |/info              |information about the app (package name, used interfaces)|
+| PUT           |/log               |log information target (no action)|
