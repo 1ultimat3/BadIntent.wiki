@@ -1,6 +1,4 @@
-# Under the Hood
-
-## Motivation
+# Motivation
 According to the official Parcel documentation, the content should not be serialized. However, this is exactly what BadIntent tries to solve for the most interesting parts:
 
 https://android.googlesource.com/platform/frameworks/base/+/1a008c1/core/java/android/os/Parcel.java#54
@@ -14,7 +12,7 @@ https://android.googlesource.com/platform/frameworks/base/+/1a008c1/core/java/an
  * render older data unreadable.</p>
 ```
 
-## Overview
+# Overview
 
 The most crucial Android’s IPC mechanism is the Binder framework. Apps and their internal components such as services and activities are able to interact with each other through Binder. Every interaction is represented by a Binder transaction. Every transaction consists of a request and a reply. The transmitted data is bundled in a Parcel, which is part of a native and highly performant serialization scheme. In order to create a Parcel, the communicating parties are writing primitive and non-primitive values into the parcel. Afterwards, the Binder transaction is executed and the Parcel data transmitted. 
 
