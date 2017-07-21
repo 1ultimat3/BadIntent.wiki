@@ -1,4 +1,7 @@
-TODO
+## BadIntent Burp
+Make sure Burp is listening on an interfaces, which is reachable by your Android instance.
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/burp_interfaces.png" width="300" />
 
 ## BadIntent Android
 Preferences View:
@@ -18,7 +21,7 @@ If enabled logs from all monitored apps are sent via the proxy.
 If enabled, all apps including user- and system-apps are monitored. Otherwise, only user-apps are hooked. 
 
 ### Target IP
-Specify the current IP of the device. On first launch the current WiFi-IP is set. Target IP is needed, because Burp (or any other proxy) needs to determine where the transaction details are going to. 
+Specify the current IP of the Android device. On first launch the current WiFi-IP is set. Target IP is needed, because Burp (or any other proxy) needs to determine where the transaction details are going to. 
 
 ### Use System Proxy
 Determine if the system proxy or a dedicated HTTP proxy should be used.
