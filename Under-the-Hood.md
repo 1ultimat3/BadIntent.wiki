@@ -25,7 +25,7 @@ BadIntent hooks and persists all write operation, such that no native operations
 
 All write operations against a parcel are being intercepted and stored in a serializable format in RAM. Since various active objects cannot be serialized, such as the strong binder object,  only the reference is stored and sent to Burp. 
 
-BadIntentAndroid uses a slightly modified NanoHTTPServer in order to expose an individual REST service for each app. In case a transaction is being intercepted (depending on the configuration of the package name and interface token) the transaction details and parcel is sent to the local REST interface. There, the parcel is being updated and the initial process retrieves a signal in order to proceed with the execution. As a result, the transaction gets executed with respect to actual Binder interaction.
+BadIntentAndroid uses a slightly modified NanoHTTPD in order to expose an individual REST service for each app. In case a transaction is being intercepted (depending on the configuration of the package name and interface token) the transaction details and parcel is sent to the local REST interface. There, the parcel is being updated and the initial process retrieves a signal in order to proceed with the execution. As a result, the transaction gets executed with respect to actual Binder interaction.
 
 The repeater functionality is implemented similarly. It is possible to repeat a transaction by sending the (updated) values to the REST service.
 
