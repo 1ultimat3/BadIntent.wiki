@@ -16,7 +16,7 @@ https://android.googlesource.com/platform/frameworks/base/+/1a008c1/core/java/an
 
 ## Overview
 
-The most crucial Android’s IPC mechanism is the Binder framework. Apps and their internal components such as services and activies are able to interact with each other through Binder. Every interaction is represented by a Binder transaction. Every transaction consists of a request and a reply. The transmitted data is bundled in a Parcel, which is part of a native and highly performant serialization scheme. In order to create a Parcel, the communicating parties are writing primitive and non-primitive values into the parcel. Afterwards, the Binder transaction is executed and the Parcel data transmitted. 
+The most crucial Android’s IPC mechanism is the Binder framework. Apps and their internal components such as services and activities are able to interact with each other through Binder. Every interaction is represented by a Binder transaction. Every transaction consists of a request and a reply. The transmitted data is bundled in a Parcel, which is part of a native and highly performant serialization scheme. In order to create a Parcel, the communicating parties are writing primitive and non-primitive values into the parcel. Afterwards, the Binder transaction is executed and the Parcel data transmitted. 
 
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/overview.png" width="500" />
