@@ -40,4 +40,4 @@ REST API resources in order to interact with Binder:
 | GET           |/parcel/<parcel_id>|    retrieves current parcel data|
 | POST          |/parcel/<parcel_id>| updates and writes parcel data to Binder|
 | GET           |/info              |information about the app (package name, used interfaces)|
-| PUT           |/log               |log information target (no action)|
+| POST           |/log               |log information target (no action)|
