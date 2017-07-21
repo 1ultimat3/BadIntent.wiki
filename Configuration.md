@@ -1,5 +1,5 @@
 ## BadIntent Burp
-Make sure Burp is listening on an interfaces, which is reachable by your Android instance.
+Make sure Burp is listening on an interface, which is reachable by your Android instance.
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/burp_interfaces.png" width="500" />
 
