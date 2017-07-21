@@ -18,6 +18,7 @@ The most crucial Android’s IPC mechanism is the Binder framework. Apps and the
 
 BadIntent hooks and persists all write operation, such that no native operations are performed. The delayed executions are stored in the BadIntent’s Parcel pool. Additionally, all transactions are hooked and the Parcel is sent to Burp in order to be inspected and updated. Afterwards the updated Parcel is handed over to the actual transaction routine. 
 
+
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/overview.png" width="700" />
 
 
