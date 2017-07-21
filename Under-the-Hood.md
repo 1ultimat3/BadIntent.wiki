@@ -16,9 +16,10 @@ https://android.googlesource.com/platform/frameworks/base/+/1a008c1/core/java/an
 
 The most crucial Android’s IPC mechanism is the Binder framework. Apps and their internal components such as services and activities are able to interact with each other through Binder. Every interaction is represented by a Binder transaction. Every transaction consists of a request and a reply. The transmitted data is bundled in a Parcel, which is part of a native and highly performant serialization scheme. In order to create a Parcel, the communicating parties are writing primitive and non-primitive values into the parcel. Afterwards, the Binder transaction is executed and the Parcel data transmitted. 
 
+BadIntent hooks and persists all write operation, such that no native operations are performed. The delayed executions are stored in the BadIntent’s Parcel pool. Additionally, all transactions are hooked and the Parcel is sent to Burp in order to be inspected and updated. Afterwards the updated Parcel is handed over to the actual transaction routine. 
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/overview.png" width="700" />
 
-BadIntent hooks and persists all write operation, such that no native operations are performed. The delayed executions are stored in the BadIntent’s Parcel pool. Additionally, all transactions are hooked and the Parcel is sent to Burp in order to be inspected and updated. Afterwards the updated Parcel is handed over to the actual transaction routine. 
+
 
 
