@@ -55,7 +55,7 @@ Soft keyboard entries can be easily tracked, since the InputManager creates IInp
 
 
 ## Mobile XSS Web View
-Let's assume there is an app which does not validated input (represented by intents) from external apps and eventually places it in a WebView. This is an ideal example how Burp's intercept functionality can be used to modify the intent and conduct a Cross-Site Scripting attack:
+Let's assume there is an app which does not validate input (represented by intents) from external apps and eventually places it in a WebView. This is an ideal example how Burp's intercept functionality can be used to modify the intent and conduct a Cross-Site Scripting attack:
   
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/mobile_xss_intercept.png" width="500" />
