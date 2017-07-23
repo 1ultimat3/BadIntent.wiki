@@ -94,15 +94,14 @@ As you can see the key has been created:
 In the next step we are going to use Burp's sequencer in order to analyze the entropy of the data blob's returned by the generate key method:
 
 
-<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer.png" width="500" 
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer.png" width="500" />
 
 
-<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer_results.png" width="300" 
-
-
-
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer_results.png" width="300" />
 
 
 ## Intent Sniffing
+
+
 ## Cloud Messaging
 
