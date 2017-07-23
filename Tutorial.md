@@ -38,8 +38,16 @@ As you can observe in the following HTTP history, account information (Text: *88
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/pasteboard.png" width="500" />
 
+### Intent Sniffing
+Sniffing generated or received intents is the core feature of BadIntent. The following configuration is sufficient for monitoring intent interactions:
 
-### Brute Force
+```
+Interface filter regex:  .*ActivityManager
+``` 
+In InsecureBankv2 you can quickly determine that password changes are broadcasted:
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/intent_sniffing_broadcast.png" width="500" />
+
+### Brute Force 
 After putting the user credentials in the main activity, an intent is created and submitted to the DoLogin activity. This activity creates a HTTP request in order to perform the login against the backend. In order to conduct brute force attacks you can inject the words into the intent instead of the HTTP request. This is especially handy when you face some obfuscated backend but non-obfuscated internal communication:
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/backend_attacks_intruder.png" width="500" />
@@ -110,8 +118,6 @@ In the next step we are going to use Burp's sequencer in order to analyze the en
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer_results.png" width="500" />
 
-
-## Intent Sniffing
 
 
 ## Cloud Messaging
