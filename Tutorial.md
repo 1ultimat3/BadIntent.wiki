@@ -29,7 +29,7 @@ As a result, the PostLogin view is opened without having entered the user creden
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/access_control_result.png" width="300" />
 
-### Pasteboard vulnerability
+### Pasteboard Vulnerability
 Pasteboard vulnerabilities can be easily detected. Therefore, BadIntent Android’s preferences need to be configured as follows:
 ```
 Interface filter regex:  .*Clipboard
@@ -55,6 +55,21 @@ Soft keyboard entries can be easily tracked, since the InputManager creates IInp
 
 
 ## Mobile XSS Web View
+Let's assume there is an app which does not validated input (represented by intents) from external apps and eventually places it in a WebView. This is an ideal example how Burp's intercept functionality can be used to modify the intent and conduct a Cross-Site Scripting attack:
+  
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/mobile_xss_intercept.png" width="500" />
+
+Now, the URL is replaced by some XSS-payload:
+
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/mobile_xss_modify.png" width="500" />
+
+As a result, the Javascript payload is executed and the vulnerability proofed:
+
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/mobile_xss_result.png" width="300" />
+
 ## AIDL Testing
 ## Intent Sniffing
 ## Cloud Messaging
