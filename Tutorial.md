@@ -45,6 +45,7 @@ Sniffing generated or received intents is the core feature of BadIntent. The fol
 Interface filter regex:  .*ActivityManager
 ``` 
 With respect to InsecureBankv2 you can quickly determine that password changes are broadcasted:
+
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/intent_sniffing_broadcast.png" width="500" />
 
 ### Brute Force 
