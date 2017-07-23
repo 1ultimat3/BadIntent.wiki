@@ -1,4 +1,4 @@
-# Showcase 
+# Showcases
 In this section we will have a look how BadIntent can be used for Pentesting purposes. Some examples will use the [[https://github.com/dineshshetty/Android-InsecureBankv2]] app, which is an on purpose insecure app in order to be able to train or demonstrate typical vulnerabilities. 
 
 ## InsecureBankv2 
@@ -40,7 +40,18 @@ As you can observe in the following HTTP history, account information (Text: *88
 
 
 ### Brute Force
+After putting the user credentials in the main activity, an intent is created and submitted to the DoLogin activity. This activity creates a HTTP request in order to perform the login against the backend. In order to conduct brute force attacks you can inject the words into the intent instead of the HTTP request. This is especially handy when you face some obfuscated backend but non-obfuscated internal communication:
 
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/backend_attacks_intruder.png" width="500" />
+
+Intruder configuration:
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/backend_attacks_intruder_config.png" width="300" />
+
+You can observe in InsecureBankv2's backend (VM) that the attack is successfully running:
+
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/backend_attacks_backend.png" width="300" />
 
 # Other Showcases
 
@@ -83,7 +94,7 @@ In order to understand which method is called you need to generated proxy/stub c
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_transaction_codes.png" width="500" />
 
-It is possible to interact with the Android Keystore, e.g. in order to encrypt or decrypt data blobs. In the following example the generate key method with alias "Repeated" is invoked from the repeater view (the Binder response is already present in the HTTP response):
+It is possible to interact with the Android Keystore, e.g. in order to encrypt or decrypt data blobs. In the following example the generate key method with alias "Repeated" is invoked from the repeater view (the Binder response is also present in the HTTP response):
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_generate_key.png" width="500" />
 
@@ -97,7 +108,7 @@ In the next step we are going to use Burp's sequencer in order to analyze the en
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer.png" width="500" />
 
 
-<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer_results.png" width="300" />
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer_results.png" width="500" />
 
 
 ## Intent Sniffing
