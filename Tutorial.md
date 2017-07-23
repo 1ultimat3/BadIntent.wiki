@@ -71,6 +71,38 @@ As a result, the Javascript payload is executed and the vulnerability proofed:
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/mobile_xss_result.png" width="300" />
 
 ## AIDL Testing
+
+Most IPC calls are implemented using AIDL. In the AOSP you can find various .aidl files, which are then used to generate stub (server-side) and proxy (client-side) code. 
+As an example, we are going to perform some AIDL tests against Android's Keystore
+[[https://android.googlesource.com/platform/frameworks/base/+/master/core/java/android/security/IKeystoreService.aidl]].
+
+In order to understand which method is called you need to generated proxy/stub code and retrieve the transaction codes:
+
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_stub.png" width="500" />
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_transaction_codes.png" width="500" />
+
+It is possible to interact with the Android Keystore, e.g. in order to encrypt or decrypt data blobs. In the following example the generate key method with alias "Repeated" is invoked from the repeater view (the Binder response is already present in the HTTP response):
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_generate_key.png" width="500" />
+
+As you can see the key has been created:
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_result.png" width="300" />
+
+In the next step we are going to use Burp's sequencer in order to analyze the entropy of the data blob's returned by the generate key method:
+
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer.png" width="500" 
+
+
+<img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/aidl_keystore_sequencer_results.png" width="300" 
+
+
+
+
+
 ## Intent Sniffing
 ## Cloud Messaging
 
