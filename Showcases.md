@@ -1,9 +1,8 @@
-# Showcases
 In this section we will have a look how BadIntent can be used for Pentesting purposes. Some examples will use the [[https://github.com/dineshshetty/Android-InsecureBankv2]] app, which is an on purpose insecure app in order to be able to train or demonstrate typical vulnerabilities. 
 
-## InsecureBankv2 
+# InsecureBankv2 
 
-### Preparations
+## Preparations
 Setup BadIntent filter properties as follows in order to monitor the app and all transactions:
 
 ```
@@ -12,13 +11,13 @@ Interface filter regex:  .*
 Capture Log: true
 ```
 
-### Insecure Logging
+## Insecure Logging
 BadIntent can be configured to monitor logs using the *Capture Logs* switch in BadIntent Android preferences. After logging in to InsecureBankv2 you can observe that the username and password is logged: 
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/insecure_logging.png" width="500" />
 
 
-### Access Control Issues
+## Access Control Issues
 Accidently exported activities can be attacked using the Repeater functionality. In the following example a previously used PostLogin is repeated in order to bypass the login screen.
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/access_control_repeat.png" width="500" />
@@ -29,7 +28,7 @@ As a result, the PostLogin view is opened without having entered the user creden
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/access_control_result.png" width="300" />
 
-### Pasteboard Vulnerability
+## Pasteboard Vulnerability
 Pasteboard vulnerabilities can be easily detected. Therefore, BadIntent Android’s preferences need to be configured as follows:
 ```
 Interface filter regex:  .*Clipboard
@@ -38,7 +37,7 @@ As you can observe in the following HTTP history, account information (Text: *88
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/pasteboard.png" width="500" />
 
-### Intent Sniffing
+## Intent Sniffing
 Sniffing generated or received intents is the core feature of BadIntent. The following configuration is sufficient for monitoring intent interactions:
 
 ```
@@ -48,7 +47,7 @@ With respect to InsecureBankv2 you can quickly determine that password changes a
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/intent_sniffing_broadcast.png" width="500" />
 
-### Brute Force 
+## Brute Force 
 After putting the user credentials in the main activity, an intent is created and submitted to the DoLogin activity. This activity creates a HTTP request in order to perform the login against the backend. In order to conduct brute force attacks you can inject the words into the intent instead of the HTTP request. This is especially handy when you face some obfuscated backend but non-obfuscated internal communication:
 
 <img src="https://github.com/mateuszk87/BadIntent/blob/master/doc/img/backend_attacks_intruder.png" width="500" />
