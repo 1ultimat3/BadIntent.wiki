@@ -1,4 +1,4 @@
-In this section we will have a look how BadIntent can be used for Pentesting purposes. Some examples will use the [[https://github.com/dineshshetty/Android-InsecureBankv2]] app, which is an on purpose insecure app in order to be able to train or demonstrate typical vulnerabilities. 
+In this section we will have a look how BadIntent can be used for Pentesting purposes. Some examples will use the [[InsecureBankv2|https://github.com/dineshshetty/Android-InsecureBankv2]] app, which is an on purpose insecure app in order to be able to train or demonstrate typical vulnerabilities. 
 
 # InsecureBankv2 
 
