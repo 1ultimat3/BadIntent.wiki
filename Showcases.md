@@ -121,4 +121,12 @@ In the next step we are going to use Burp's sequencer in order to analyze the en
 
 
 ## Cloud Messaging
+(Firebase/Google) Cloud Messaging consists of the communication between Google APIs, local playstore (com.android.vending) and the relying app. For receiving messages the relying app needs to implement receivers, which filter and process the ```com.google.android.c2dm.intent.RECEIVE``` action. 
 
+In order to be able to modify incoming messages the playstore has to be hooked. Since the messages are transported as intents, ActivityManager is the interesting interface. Make sure to not intercept the communication to the Google servers, since the authentication in GMS will fail. The following BadIntent configuration is suggested:
+
+```
+Package filter regex:    com.android.vending
+Interface filter regex:  .*ActivityManager
+Use system proxy: false
+```
